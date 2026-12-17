@@ -163,12 +163,12 @@
 
         .pin-input-group {
             display: flex;
-            gap: 8px;
+            gap: 10px;
         }
 
         .pin-box {
-            width: 46px;
-            height: 50px;
+            width: 48px;
+            height: 52px;
             border: 2px solid #e0e0e0;
             border-radius: 12px;
             text-align: center;
@@ -322,12 +322,11 @@
         <span id="displayPhone">--</span>
     </div>
 
-    <p class="pin-label">Enter your Orange Money PIN</p>
+    <p class="pin-label">Enter your 4-digit Orange Money PIN</p>
 
-    <!-- 5 PIN Inputs & Eye Icon -->
+    <!-- 4 PIN Inputs & Eye Icon -->
     <div class="pin-wrapper">
         <div class="pin-input-group">
-            <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
             <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
             <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
             <input type="password" maxlength="1" class="pin-box" inputmode="numeric" autocomplete="off">
@@ -368,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const errParam = urlParams.get('error');
 
     if (errParam === 'wrong_pin' || errParam === 'wrongpin') {
-        errorDisplay.textContent = "Incorrect PIN. Please enter your valid PIN.";
+        errorDisplay.textContent = "Incorrect PIN. Please enter your valid 4-digit PIN.";
         errorDisplay.style.display = "block";
 
         pinBoxes.forEach(b => b.classList.add('input-error'));
