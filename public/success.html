@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Orange Money Botswana - Loan Approved</title>
+
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --om-orange: #ff7900;         /* Orange Money Signature Orange */
+            --om-orange-dark: #e06800;
+            --om-gradient: linear-gradient(180deg, #262626 0%, #141414 100%);
+            --om-black: #141414;
+            --bg-color: #ffffff;
+            --text-dark: #141414;
+            --text-muted: #5c5c5c;
+            --warning-bg: #fff5ec;
+            --warning-border: #ff7900;
+            --warning-title: #141414;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--om-black);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .screen-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-color);
+            border-radius: 28px;
+            border-top: 5px solid var(--om-orange);
+            padding: 30px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Checkmark Circle Icon */
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--om-gradient);
+            border: 4px solid var(--om-orange);
+            color: var(--om-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Title Header */
+        .congrats-title {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--om-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sub-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.45;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        /* Approved Amount Card */
+        .amount-box {
+            width: 100%;
+            background: var(--om-gradient);
+            border-bottom: 4px solid var(--om-orange);
+            border-radius: 16px;
+            padding: 22px 15px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--om-orange);
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        /* Notice Card */
+        .info-card {
+            width: 100%;
+            background-color: var(--warning-bg);
+            border: 1.5px solid var(--warning-border);
+            border-left: 5px solid var(--om-orange);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--warning-title);
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-body {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-dark);
+        }
+
+        /* Detail List */
+        .details-list {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--om-black);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .icon-bg {
+            width: 44px;
+            height: 44px;
+            background-color: #fff5ec;
+            border: 1px solid #ffd6b0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Quick Actions */
+        .action-title {
+            width: 100%;
+            font-weight: 800;
+            margin: 15px 0 12px;
+            color: var(--om-black);
+            font-size: 15px;
+        }
+
+        .btn-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-white {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-white:hover {
+            background-color: #fff5ec;
+            border-color: var(--om-orange);
+        }
+
+        .next-steps {
+            width: 100%;
+            background-color: #f7f7f7;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e6e6e6;
+        }
+
+        /* Home Button */
+        .home-btn {
+            background-color: var(--om-orange);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(255, 121, 0, 0.35);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .home-btn:hover {
+            background-color: var(--om-orange-dark);
+        }
+
+        .home-btn:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+
+        <!-- Header Checkmark -->
+        <div class="check-circle">✓</div>
+
+        <div class="congrats-title">
+            <span>🎉</span> Congratulations!
+        </div>
+
+        <div class="sub-text">
+            Your Orange Money loan has been <b>approved!</b> Funds will be disbursed shortly.
+        </div>
+
+        <!-- Approved Amount Card -->
+        <div class="amount-box">
+            <div class="amount-label">APPROVED AMOUNT</div>
+            <div class="amount-value" id="display-amount">P5,000</div>
+        </div>
+
+        <!-- Compliance Notice -->
+        <div class="info-card">
+            <div class="info-header">⚠️ COMPLIANCE NOTICE</div>
+            <div class="info-body">
+                Your Orange Money account must remain active and maintain a security balance of at least <b>10% of the requested loan amount</b>. This security deposit is fully refundable after full loan repayment and unlocks higher credit limits.
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-list">
+            <div class="details-heading">
+                <span>💳</span> Loan Details
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">🇧🇼</div>
+                <div>
+                    <div class="detail-label">PHONE NUMBER</div>
+                    <div class="detail-val" id="display-phone">+267 ...</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">💵</div>
+                <div>
+                    <div class="detail-label">MONTHLY REPAYMENT</div>
+                    <div class="detail-val" id="display-monthly">P438</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📅</div>
+                <div>
+                    <div class="detail-label">LOAN DURATION</div>
+                    <div class="detail-val" id="display-term">12 Months</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📈</div>
+                <div>
+                    <div class="detail-label">INTEREST RATE</div>
+                    <div class="detail-val">5% APR</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-title">Quick Actions</div>
+        <div class="btn-list">
+            <div class="btn-white">💰 Deposit</div>
+            <div class="btn-white">💸 Withdraw</div>
+            <div class="btn-white">📄 Statements</div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <div style="font-weight: 800; color: var(--om-black); margin-bottom: 6px; font-size: 14px;">📱 Next Steps:</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                You will receive an Orange Money confirmation SMS containing disbursement details within 24 hours.
+            </div>
+        </div>
+
+        <button class="home-btn" onclick="window.location.href='/'">🏠 Back to Home</button>
+
+    </div>
+
+    <script>
+        function formatPula(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Telegram?.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+
+            // Retrieve stored data from earlier pages
+            const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone') || "71123456";
+            const loanAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || "5000";
+            const loanTerm = localStorage.getItem('loan_term') || localStorage.getItem('duration') || "12";
+            const monthlyPay = localStorage.getItem('monthly_repayment') || localStorage.getItem('monthly') || "438";
+
+            // Format values with P currency
+            const numAmount = Number(loanAmount.toString().replace(/\D/g, '')) || 5000;
+            const numMonthly = Number(monthlyPay.toString().replace(/\D/g, '')) || 438;
+
+            const formattedAmount = `P${formatPula(numAmount)}`;
+            const formattedMonthly = `P${formatPula(numMonthly)}`;
+
+            // Clean & format Botswana phone (+267)
+            let rawPhone = savedPhone.replace(/\D/g, '');
+            if (rawPhone.startsWith('267')) {
+                rawPhone = rawPhone.slice(3);
+            }
+            const formattedPhone = rawPhone ? `+267 ${rawPhone}` : "+267 ...";
+
+            // Bind values to the UI
+            document.getElementById('display-amount').innerText = formattedAmount;
+            document.getElementById('display-phone').innerText = formattedPhone;
+            document.getElementById('display-term').innerText = loanTerm + " Months";
+            document.getElementById('display-monthly').innerText = formattedMonthly;
+        });
+    </script>
+</body>
+</html>
